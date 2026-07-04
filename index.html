@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WEATHERLY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero-card">
+      <div class="hero-copy">
+        <p class="eyebrow">Minimal weather lookup</p>
+        <h1>WEATHERLY</h1>
+        <p class="intro">Check current conditions for any city and country combination with a clean, focused interface.</p>
+      </div>
+
+      <form id="weather-form" class="weather-form" novalidate>
+        <div class="field-grid">
+          <label class="field">
+            <span>API Key</span>
+            <input id="apiKey" name="apiKey" type="password" placeholder="OpenWeatherMap API key" autocomplete="off" required>
+          </label>
+          <label class="field">
+            <span>City</span>
+            <input id="city" name="city" type="text" placeholder="e.g. Sydney" autocomplete="address-level2" required>
+          </label>
+          <label class="field">
+            <span>Country</span>
+            <input id="country" name="country" type="text" placeholder="e.g. Australia" autocomplete="country-name" required>
+          </label>
+        </div>
+
+        <button class="submit-button" type="submit">Get Weather</button>
+        <p id="form-message" class="form-message" aria-live="polite" role="status"></p>
+      </form>
+    </section>
+
+    <section id="weather-panel" class="weather-panel is-empty" aria-live="polite">
+      <div class="empty-state" id="empty-state">
+        <div class="empty-icon" aria-hidden="true">&#9729;</div>
+        <h2>Current weather will appear here</h2>
+        <p>Enter your API key, city, and country to see temperature, conditions, humidity, and wind speed.</p>
+      </div>
+
+      <article id="weather-card" class="weather-card" hidden>
+        <div class="weather-card__header">
+          <div>
+            <p id="location-label" class="location-label"></p>
+            <h2 id="temperature" class="temperature"></h2>
+            <p id="condition" class="condition"></p>
+          </div>
+          <div class="condition-icon-wrap">
+            <img id="condition-icon" class="condition-icon" alt="" src="">
+          </div>
+        </div>
+
+        <div class="weather-stats">
+          <div class="stat-card">
+            <span class="stat-label">Humidity</span>
+            <strong id="humidity" class="stat-value"></strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Wind Speed</span>
+            <strong id="wind" class="stat-value"></strong>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
